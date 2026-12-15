@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileBar, SiteHeader } from "@/components/SiteHeader";
-import { BUSINESS } from "@/lib/business";
-import { localBusinessJsonLd, siteUrl } from "@/lib/schema";
+import { BUSINESS, PHOTOS } from "@/lib/business";
+import { localBusinessJsonLd, siteOrigin } from "@/lib/schema";
 import "./globals.css";
 
 const sans = Outfit({
@@ -19,13 +19,13 @@ const display = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#1b3330",
+  themeColor: "#5F6062",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl()),
+  metadataBase: new URL(siteOrigin()),
   title: {
     default: "Motorcycle MOT in Acton, W3 | W3 Motorcycles",
     template: "%s",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
       "Workshop on The Vale, Acton. Motorcycle MOTs at the DVSA maximum of £29.65, plus servicing and repairs. Book a slot online.",
     locale: "en_GB",
     type: "website",
-    images: [{ url: "/images/workshop.jpg", width: 1800, height: 1200, alt: "Mechanic working on a motorcycle engine" }],
+    images: [{ url: PHOTOS.logo.src, width: PHOTOS.logo.width, height: PHOTOS.logo.height, alt: PHOTOS.logo.alt }],
   },
 };
 
@@ -51,6 +51,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#content">
           Skip to content
         </a>
+        {process.env.NEXT_PUBLIC_DEMO_MODE === "1" ? (
+          <p className="demo-banner">
+            Demo preview. Bookings stay in this browser and are not sent to the workshop. The same
+            repository still has the server diary and the staff desk for a real deployment.
+          </p>
+        ) : null}
         <SiteHeader />
         <main id="content">{children}</main>
         <SiteFooter />

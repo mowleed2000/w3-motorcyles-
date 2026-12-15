@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { HoursTable } from "@/components/HoursTable";
 import { ADDRESS_ONE_LINE, BUSINESS, PHOTOS } from "@/lib/business";
 
@@ -33,15 +32,22 @@ export default function AboutPage() {
             aren’t happy are on the Google listing with the rest.
           </p>
           <p>
-            The old website, westlondonbikes.co.uk, is no longer the shop’s site. There isn’t a
-            public Instagram account we could find. The phone numbers that check out are the mobile
-            on the Google profile, {BUSINESS.mobileDisplay}, and the landline on the MOT register,{" "}
-            {BUSINESS.landlineDisplay}. We did not put an email address on this site, because the
-            only one we saw was on a third-party summary and we couldn’t confirm it.
+            The old website, westlondonbikes.co.uk, is no longer the shop’s site. The yellow fascia
+            shows an Instagram name, but no public profile URL could be confirmed, so it is not
+            linked. The phone numbers that check out are the mobile on the fascia and the Google
+            profile, {BUSINESS.mobileDisplay}, and the landline {BUSINESS.landlineDisplay}, which is
+            also on the earlier sign and the MOT register. We did not put an email address on this
+            site, because none could be confirmed.
           </p>
           <p>
             {BUSINESS.stationNote} Buses run along the Uxbridge Road. If you’re leaving the bike,
             East Acton on the Central line is the simplest way back.
+          </p>
+          <h2>Where the name came from</h2>
+          <p>
+            Before the yellow W3 fascia, the workshop traded as West London Bikes & Scooters. The
+            earlier frontage advertised MOT while you wait. The sign on that photograph reads 1
+            Keith Grove and {BUSINESS.landlineDisplay}. The shop people use now is {ADDRESS_ONE_LINE}.
           </p>
           <h2>Hours</h2>
           <HoursTable />
@@ -52,15 +58,15 @@ export default function AboutPage() {
           </p>
         </div>
         <figure className="side-photo">
-          <Image
-            src={PHOTOS.scooter.src}
-            alt={PHOTOS.scooter.alt}
-            width={PHOTOS.scooter.width}
-            height={PHOTOS.scooter.height}
+          <img
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${PHOTOS.earlier.src}`}
+            alt={PHOTOS.earlier.alt}
+            width={PHOTOS.earlier.width}
+            height={PHOTOS.earlier.height}
           />
           <figcaption>
-            {PHOTOS.scooter.credit} / Pexels. A Vespa, because customers have bought and maintained
-            them here. Not a bike from this shop.
+            The earlier frontage, still signed West London Bikes & Scooters, with an MOT while you
+            wait banner. The sign shows 1 Keith Grove and 020 8743 9698.
           </figcaption>
         </figure>
       </section>

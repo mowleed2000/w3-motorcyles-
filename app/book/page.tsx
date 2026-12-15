@@ -21,6 +21,9 @@ export default function BookPage() {
           MOT slots are every half hour, one bike at a time, last start an hour before close. The
           test is {formatMoney(BUSINESS.motPrice)}. Servicing and repairs share drop-off times, two
           bikes each, and are priced at the workshop. Nothing is charged on this page.
+          {process.env.NEXT_PUBLIC_DEMO_MODE === "1"
+            ? " This preview keeps the diary in your browser, with the same rules and the same confirmation screen."
+            : ""}
         </p>
       </header>
       <section className="section book-section">

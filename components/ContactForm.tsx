@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { createDemoEnquiry } from "@/lib/demo-store";
+
+const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "1";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -15,6 +18,16 @@ export function ContactForm() {
     event.preventDefault();
     setSending(true);
     setError("");
+    if (isDemo) {
+      const result = createDemoEnquiry({ name, phone, email, message });
+      setSending(false);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setDone(true);
+      return;
+    }
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -37,7 +50,9 @@ export function ContactForm() {
   if (done) {
     return (
       <p className="confirm-inline" aria-live="polite">
-        Saved for the workshop. This form does not send an email. If it is urgent, call 07747 987017.
+        {isDemo
+        ? "Saved in this browser only. The workshop has not received it. If it is urgent, call 07747 987017."
+        : "Saved for the workshop. This form does not send an email. If it is urgent, call 07747 987017."}
       </p>
     );
   }

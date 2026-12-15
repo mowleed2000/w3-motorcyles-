@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { cancelDemoBooking, readDiary } from "@/lib/demo-store";
 import { formatClock, formatLongDate } from "@/lib/format";
+
+const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "1";
 
 type Booking = {
   id: number;
@@ -55,6 +58,14 @@ export function AdminDesk() {
   }
 
   useEffect(() => {
+    if (isDemo) {
+      const diary = readDiary();
+      setBookings(diary.bookings);
+      setEnquiries(diary.enquiries);
+      setAuthed(true);
+      setLoading(false);
+      return;
+    }
     load().catch(() => setLoading(false));
   }, []);
 
@@ -76,6 +87,11 @@ export function AdminDesk() {
   }
 
   async function cancel(id: number) {
+    if (isDemo) {
+      cancelDemoBooking(id);
+      setBookings(readDiary().bookings);
+      return;
+    }
     const response = await fetch("/api/admin/bookings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -115,11 +131,19 @@ export function AdminDesk() {
   return (
     <div className="desk">
       <div className="desk-head">
-        <h2>Diary</h2>
-        <button type="button" className="btn btn-ghost" onClick={logout}>
-          Sign out
-        </button>
+        <h2>{isDemo ? "Demo diary" : "Diary"}</h2>
+        {isDemo ? null : (
+          <button type="button" className="btn btn-ghost" onClick={logout}>
+            Sign out
+          </button>
+        )}
       </div>
+      {isDemo ? (
+        <p>
+          These bookings are saved in this browser. The workshop cannot see them. On a real
+          deployment this page asks for the staff password and reads the server diary.
+        </p>
+      ) : null}
       {bookings.length === 0 ? <p>No bookings yet.</p> : null}
       <div className="desk-list">
         {bookings.map((booking) => (

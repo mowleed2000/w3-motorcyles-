@@ -1,5 +1,7 @@
 node_modules
 .next
+out
+.api-hold
 data/*.sqlite
 data/*.sqlite-*
 data/*.sqlite-journal

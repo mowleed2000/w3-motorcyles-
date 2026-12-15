@@ -3,8 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ADDRESS_ONE_LINE, BUSINESS, formatHoursRange, HOURS } from "@/lib/business";
+import { createDemoBooking, openDemoSlots } from "@/lib/demo-store";
 import { formatClock, formatLongDate, formatMoney } from "@/lib/format";
 import { SERVICE_DETAILS } from "@/lib/validate";
+
+const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "1";
 
 type ServiceKind = "mot" | "service" | "repair";
 
@@ -88,6 +91,7 @@ export function BookingWizard() {
   const [until, setUntil] = useState("");
   const [slotsError, setSlotsError] = useState("");
   const [loadingSlots, setLoadingSlots] = useState(false);
+  const [diaryTick, setDiaryTick] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [booking, setBooking] = useState<Booking | null>(null);
@@ -95,6 +99,16 @@ export function BookingWizard() {
 
   useEffect(() => {
     if (!service) return;
+    if (isDemo) {
+      const data = openDemoSlots(service);
+      setSlots(data.slots);
+      setToday(data.today);
+      setUntil(data.until);
+      setMonth((current) => current || data.today.slice(0, 7));
+      setLoadingSlots(false);
+      setSlotsError("");
+      return;
+    }
     const controller = new AbortController();
     setLoadingSlots(true);
     setSlotsError("");
@@ -113,7 +127,7 @@ export function BookingWizard() {
       })
       .finally(() => setLoadingSlots(false));
     return () => controller.abort();
-  }, [service]);
+  }, [service, diaryTick]);
 
   const byDate = useMemo(() => {
     const map = new Map<string, Slot[]>();
@@ -157,24 +171,42 @@ export function BookingWizard() {
   async function submit() {
     setSubmitting(true);
     setError("");
+    const payload = {
+      service,
+      serviceDetail,
+      reg,
+      make,
+      model,
+      rideable: rideable === "yes",
+      notes,
+      date,
+      time,
+      name,
+      phone,
+      email,
+    };
+    if (isDemo) {
+      const result = createDemoBooking(payload);
+      setSubmitting(false);
+      if (!result.ok) {
+        setError(result.error);
+        if (result.code === "slot_taken") {
+          setTime("");
+          setStep(3);
+          setDiaryTick((value) => value + 1);
+        }
+        return;
+      }
+      setBooking(result.booking);
+      setDiaryTick((value) => value + 1);
+      setStep(5);
+      return;
+    }
     try {
       const response = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          service,
-          serviceDetail,
-          reg,
-          make,
-          model,
-          rideable: rideable === "yes",
-          notes,
-          date,
-          time,
-          name,
-          phone,
-          email,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await response.json();
       if (!response.ok) {
@@ -209,8 +241,11 @@ export function BookingWizard() {
         </p>
         <p>{booking.priceNote}</p>
         <p>
-          This page does not email you or the workshop. Keep the reference. If you need to know it has
-          been seen, ring {BUSINESS.mobileDisplay}. Come to {ADDRESS_ONE_LINE}.
+          {isDemo
+            ? "Demo only. This reference is saved in this browser and has not been sent to the workshop."
+            : "This page does not email you or the workshop."}{" "}
+          Keep the reference. If you need the shop to see it, ring {BUSINESS.mobileDisplay}. Come to{" "}
+          {ADDRESS_ONE_LINE}.
         </p>
         {!booking.rideable ? (
           <p>You said the bike cannot be ridden here. The shop will ring before anyone promises to collect it.</p>

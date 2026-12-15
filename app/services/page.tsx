@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { BUSINESS, PHOTOS } from "@/lib/business";
 import { formatMoney } from "@/lib/format";
@@ -35,10 +34,10 @@ export default function ServicesPage() {
             {formatMoney(BUSINESS.sidecarMotPrice)}. VAT is not charged on the test fee.
           </p>
           <p>
-            The premises are listed as {BUSINESS.alsoKnownAs}, DVSA site {BUSINESS.vts}, on the{" "}
-            {BUSINESS.vtsRegister} active-stations register, authorised for Class 1 and Class 2.
-            Registers are refreshed every few months. Ring {BUSINESS.mobileDisplay} if you need to
-            know a tester is in before you ride over.
+            The blue DVSA vehicle testing station sign is on the yellow fascia. The premises are
+            listed as {BUSINESS.alsoKnownAs}, DVSA site {BUSINESS.vts}, on the {BUSINESS.vtsRegister}{" "}
+            active-stations register, authorised for Class 1 and Class 2. Ring {BUSINESS.mobileDisplay}{" "}
+            if you need to know a tester is in before you ride over.
           </p>
           <p>
             An MOT is the DVSA safety inspection, not a service. On a bike that means lights, horn,
@@ -55,8 +54,13 @@ export default function ServicesPage() {
           </Link>
         </div>
         <figure className="side-photo">
-          <Image src={PHOTOS.engine.src} alt={PHOTOS.engine.alt} width={PHOTOS.engine.width} height={PHOTOS.engine.height} />
-          <figcaption>{PHOTOS.engine.credit} / Pexels. Not this workshop.</figcaption>
+          <img
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${PHOTOS.shopfront.src}`}
+            alt={PHOTOS.shopfront.alt}
+            width={PHOTOS.shopfront.width}
+            height={PHOTOS.shopfront.height}
+          />
+          <figcaption>The testing station sign is on the fascia, above the window.</figcaption>
         </figure>
       </article>
 

@@ -68,31 +68,31 @@ export function formatHoursRange(open: string | null, close: string | null) {
 }
 
 export const PHOTOS = {
-  workshop: {
-    src: "/images/workshop.jpg",
-    width: 1800,
-    height: 1200,
-    alt: "A mechanic working on a Suzuki motorcycle engine in a cluttered garage.",
-    credit: "Mick Haupt",
-    creditUrl: "https://www.pexels.com/photo/a-man-fixing-a-motorcycle-11890959/",
-    licence: "Pexels",
+  logo: {
+    src: "/images/logo.png",
+    width: 1080,
+    height: 1080,
+    alt: "W3 Motorcycles logo: a yellow circle with a grey W, a lime-green 3, and MOTORCYCLES underneath.",
   },
-  engine: {
-    src: "/images/engine.jpg",
-    width: 1600,
-    height: 1067,
-    alt: "Greasy hands holding a motorcycle carburettor in a workshop.",
-    credit: "Mick Haupt",
-    creditUrl: "https://www.pexels.com/photo/close-up-shot-of-a-person-fixing-the-engine-of-a-motorcycle-11890960/",
-    licence: "Pexels",
+  shopfront: {
+    src: "/images/shopfront.webp",
+    width: 1440,
+    height: 1080,
+    alt: "The W3 Motorcycles shopfront on The Vale: yellow fascia, the DVSA vehicle testing station sign, and bikes in the window.",
   },
-  scooter: {
-    src: "/images/scooter.jpg",
-    width: 1600,
-    height: 1069,
-    alt: "A blue Vespa scooter parked at the edge of a street.",
-    credit: "Wendy Wei",
-    creditUrl: "https://www.pexels.com/photo/parked-blue-motor-scooter-1662556/",
-    licence: "Pexels",
+  earlier: {
+    src: "/images/earlier-frontage.webp",
+    width: 1360,
+    height: 1020,
+    alt: "The earlier West London Bikes & Scooters frontage, with scooters outside and an MOT while you wait banner.",
   },
 } as const;
+
+/** Small files, about 100 pixels wide. Display them at thumbnail size only. */
+export const WINDOW_BIKES = [
+  { src: "/images/bikes/ktm.jpg", width: 101, height: 84, alt: "Orange KTM RC in the shop" },
+  { src: "/images/bikes/scooter.jpg", width: 101, height: 126, alt: "Blue scooter with L-plates in the shop" },
+  { src: "/images/bikes/fazer.jpg", width: 101, height: 72, alt: "Red Yamaha Fazer in the shop" },
+  { src: "/images/bikes/bandit.jpg", width: 101, height: 72, alt: "Red Suzuki Bandit in the shop" },
+  { src: "/images/bikes/race.webp", width: 136, height: 135, alt: "A race bike on the workshop floor" },
+] as const;

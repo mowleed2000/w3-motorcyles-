@@ -19,6 +19,14 @@ The workshop desk is at [/admin](http://localhost:3000/admin).
 
 The desk password is a local default so the diary can be opened. Change it before putting the site on the public internet. This app does not send email. A booking is saved, shown on screen, and listed on the desk. The customer is told to ring the shop.
 
+## GitHub Pages preview
+
+`npm run build:pages` writes a static site to `out/` for `https://mowleed2000.github.io/w3-motorcyles-/`. The booking flow on that build is demo mode: the same hours, validation and confirmation screen, stored in the browser with `localStorage`. It is labelled as a demo and is not sent to the workshop.
+
+`npm run build` is the server build. It keeps SQLite, `/api/bookings`, and the password-protected desk at `/admin`.
+
+GitHub Actions (`.github/workflows/pages.yml`) publishes `out/` to Pages on every push to `main`.
+
 ## What is real
 
 | Item | Source |
@@ -32,7 +40,7 @@ The desk password is a local default so the diary can be opened. Change it befor
 
 ## What is not on the public pages, on purpose
 
-- **Shop photographs.** No Instagram account turned up, the old site westlondonbikes.co.uk is a domain listing, and Google listing photos could not be downloaded. Pictures are Pexels stock (Mick Haupt; Wendy Wei) and are captioned as such.
+- **Photographs.** The logo, the current shopfront, the earlier West London Bikes & Scooters frontage, and the small bike pictures were supplied by the shop. The bike files are about 100 pixels wide and are only used as thumbnails. The fascia shows an Instagram name; no public profile URL could be confirmed, so it is not linked.
 - **Email.** `wlbs129@hotmail.com` appeared only on a third-party place summary and was not corroborated.
 - **Servicing prices, tyre menus, brand franchises, free retests, collection as a standard service.** Not published by the shop. Reviews mention Vespas, a Triumph, MOTs, maintenance, and one-off help. The copy stays inside that.
 - **Company status.** WEST LONDON BIKES & SCOOTERS LTD, company 07854117, incorporated 21 November 2011 at this address, is recorded at Companies House as in liquidation, with a compulsory winding-up order dated 4 April 2026. The Google listing still presents W3 Motorcycles at the address. This site uses the Google trading name and does not claim the limited company is trading.

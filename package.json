@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "node scripts/export-pages.mjs",
     "start": "next start",
     "test": "node --import tsx --test lib/slots.test.ts lib/bookings.test.ts"
   },

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BUSINESS } from "@/lib/business";
+import { BUSINESS, PHOTOS } from "@/lib/business";
+
+const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
 
 const LINKS = [
   { href: "/services", label: "Services" },
@@ -21,9 +23,12 @@ export function SiteHeader() {
         <a href={`tel:${BUSINESS.mobileTel}`}>{BUSINESS.mobileDisplay}</a>
       </div>
       <div className="nav-bar">
-        <Link href="/" className="wordmark">
-          <span>W3</span>
-          Motorcycles
+        <Link href="/" className="brand">
+          <img className="logo" src={asset(PHOTOS.logo.src)} alt="W3 Motorcycles" width={52} height={52} />
+          <span className="wordmark">
+            <span>W3</span>
+            Motorcycles
+          </span>
         </Link>
         <nav className="nav-desktop" aria-label="Primary">
           {LINKS.map((link) => (

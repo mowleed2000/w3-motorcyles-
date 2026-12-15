@@ -1,7 +1,15 @@
 import { ADDRESS_ONE_LINE, BUSINESS, HOURS, PHOTOS } from "./business";
 
-export function siteUrl() {
+export function siteOrigin() {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+}
+
+export function publicBasePath() {
+  return process.env.NEXT_PUBLIC_BASE_PATH || "";
+}
+
+export function siteUrl() {
+  return `${siteOrigin()}${publicBasePath()}`;
 }
 
 export function localBusinessJsonLd() {
@@ -10,7 +18,7 @@ export function localBusinessJsonLd() {
     "@type": "MotorcycleRepair",
     name: BUSINESS.name,
     alternateName: BUSINESS.alsoKnownAs,
-    image: `${siteUrl()}${PHOTOS.workshop.src}`,
+    image: `${siteUrl()}${PHOTOS.shopfront.src}`,
     telephone: BUSINESS.mobileTel,
     url: siteUrl(),
     address: {

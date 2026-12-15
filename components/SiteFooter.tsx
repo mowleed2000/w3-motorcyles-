@@ -1,14 +1,19 @@
 import Link from "next/link";
 import { ADDRESS_ONE_LINE, BUSINESS, PHOTOS } from "@/lib/business";
 
+const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-grid">
         <div>
-          <p className="wordmark footer-mark">
-            <span>W3</span>
-            Motorcycles
+          <p className="brand footer-mark">
+            <img className="logo footer-logo" src={asset(PHOTOS.logo.src)} alt="" width={72} height={72} />
+            <span className="wordmark">
+              <span>W3</span>
+              Motorcycles
+            </span>
           </p>
           <p>{ADDRESS_ONE_LINE}</p>
           <p>
@@ -41,10 +46,8 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="photo-credit">
-        Photographs by{" "}
-        <a href={PHOTOS.workshop.creditUrl}>{PHOTOS.workshop.credit}</a> and{" "}
-        <a href={PHOTOS.scooter.creditUrl}>{PHOTOS.scooter.credit}</a> on Pexels. They show other
-        workshops and a Vespa, not this shop. No photos from the Google listing could be retrieved.
+        Photographs of the shop on The Vale, and an earlier West London Bikes & Scooters frontage.
+        The small bike pictures are low-resolution and are shown only as thumbnails.
       </p>
     </footer>
   );

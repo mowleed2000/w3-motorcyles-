@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HoursTable } from "@/components/HoursTable";
 import { MapPanel } from "@/components/MapPanel";
 import { ReviewList } from "@/components/ReviewList";
 import { RatingBadge } from "@/components/Stars";
-import { ADDRESS_ONE_LINE, BUSINESS, PHOTOS } from "@/lib/business";
+import { ADDRESS_ONE_LINE, BUSINESS, PHOTOS, WINDOW_BIKES } from "@/lib/business";
 import { formatMoney } from "@/lib/format";
 import { HOME_REVIEWS } from "@/lib/reviews";
 
@@ -58,17 +57,13 @@ export default function HomePage() {
           <RatingBadge />
         </div>
         <figure className="hero-photo">
-          <Image
-            src={PHOTOS.workshop.src}
-            alt={PHOTOS.workshop.alt}
-            width={PHOTOS.workshop.width}
-            height={PHOTOS.workshop.height}
-            priority
+          <img
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${PHOTOS.shopfront.src}`}
+            alt={PHOTOS.shopfront.alt}
+            width={PHOTOS.shopfront.width}
+            height={PHOTOS.shopfront.height}
           />
-          <figcaption>
-            Stock photograph by {PHOTOS.workshop.credit}. Not the Acton workshop — we couldn’t retrieve
-            their own photos.
-          </figcaption>
+          <figcaption>The shop on The Vale. The blue plate is the DVSA vehicle testing station sign.</figcaption>
         </figure>
       </section>
 
@@ -133,8 +128,8 @@ export default function HomePage() {
             <h2>A workshop on the Uxbridge Road, not a call centre.</h2>
             <ul className="points">
               <li>
-                <strong>The number is the shop’s.</strong> {BUSINESS.mobileDisplay} is the mobile on
-                the Google listing. The landline on the MOT register is {BUSINESS.landlineDisplay}.
+                <strong>The number on the fascia is the shop’s.</strong> {BUSINESS.mobileDisplay} is printed
+                on the yellow sign and on the Google listing. The landline is {BUSINESS.landlineDisplay}.
               </li>
               <li>
                 <strong>The MOT price is the legal cap.</strong> {formatMoney(BUSINESS.motPrice)} for
@@ -151,15 +146,23 @@ export default function HomePage() {
               </li>
             </ul>
           </div>
-          <figure className="side-photo">
-            <Image
-              src={PHOTOS.engine.src}
-              alt={PHOTOS.engine.alt}
-              width={PHOTOS.engine.width}
-              height={PHOTOS.engine.height}
-            />
-            <figcaption>Same shoot, {PHOTOS.engine.credit} / Pexels. Not our bench.</figcaption>
-          </figure>
+          <div>
+            <p className="kicker">In the window</p>
+            <div className="bike-strip">
+              {WINDOW_BIKES.map((bike) => (
+                <figure key={bike.src}>
+                  <img
+                    src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${bike.src}`}
+                    width={bike.width}
+                    height={bike.height}
+                    alt={bike.alt}
+                  />
+                  <figcaption>{bike.alt.replace(" in the shop", "").replace(" on the workshop floor", "")}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="note">These are small pictures from the shop, shown at their own size.</p>
+          </div>
         </div>
       </section>
 
