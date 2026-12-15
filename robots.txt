@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://mowleed2000.github.io/w3-motorcyles-/sitemap.xml

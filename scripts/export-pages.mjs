@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, renameSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const api = "app/api";
 const hold = ".api-hold";
@@ -23,6 +24,14 @@ try {
   code = result.status ?? 1;
 } finally {
   if (existsSync(hold) && !existsSync(api)) renameSync(hold, api);
+}
+
+if (code === 0) {
+  // Pages publishes the root of main. Copy the export there, next to the source.
+  for (const name of readdirSync("out")) {
+    cpSync(join("out", name), join(".", name), { recursive: true, force: true });
+  }
+  writeFileSync(".nojekyll", "");
 }
 
 process.exit(code);

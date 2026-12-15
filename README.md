@@ -21,7 +21,7 @@ The desk password is a local default so the diary can be opened. Change it befor
 
 ## GitHub Pages preview
 
-`npm run build:pages` writes a static site to `out/` for `https://mowleed2000.github.io/w3-motorcyles-/`. The booking flow on that build is demo mode: the same hours, validation and confirmation screen, stored in the browser with `localStorage`. It is labelled as a demo and is not sent to the workshop.
+`npm run build:pages` writes a static site to `out/`, then copies it to the repository root, and adds `.nojekyll`. GitHub Pages for this repo publishes the root of `main`, so that copy is what https://mowleed2000.github.io/w3-motorcyles-/ serves. The booking flow on that build is demo mode: the same hours, validation and confirmation screen, stored in the browser with `localStorage`. It is labelled as a demo and is not sent to the workshop.
 
 `npm run build` is the server build. It keeps SQLite, `/api/bookings`, and the password-protected desk at `/admin`.
 
