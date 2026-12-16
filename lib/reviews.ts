@@ -143,6 +143,12 @@ export const REVIEWS: Review[] = [
   },
 ];
 
-export const HOME_REVIEWS = REVIEWS.filter((review) =>
-  ["gaetano", "dean", "josh", "matthew"].includes(review.id),
-);
+export const HOME_REVIEWS = [
+  REVIEWS.find((review) => review.id === "dean")!,
+  REVIEWS.find((review) => review.id === "mike")!,
+  {
+    ...REVIEWS.find((review) => review.id === "matthew")!,
+    text: "Excellent customer service and incredibly knowledgeable. This business has my loyalty for any repairs or servicing.",
+  },
+  REVIEWS.find((review) => review.id === "luke")!,
+];

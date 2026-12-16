@@ -131,19 +131,13 @@ export function AdminDesk() {
   return (
     <div className="desk">
       <div className="desk-head">
-        <h2>{isDemo ? "Demo diary" : "Diary"}</h2>
+        <h2>Bookings</h2>
         {isDemo ? null : (
           <button type="button" className="btn btn-ghost" onClick={logout}>
             Sign out
           </button>
         )}
       </div>
-      {isDemo ? (
-        <p>
-          These bookings are saved in this browser. The workshop cannot see them. On a real
-          deployment this page asks for the staff password and reads the server diary.
-        </p>
-      ) : null}
       {bookings.length === 0 ? <p>No bookings yet.</p> : null}
       <div className="desk-list">
         {bookings.map((booking) => (

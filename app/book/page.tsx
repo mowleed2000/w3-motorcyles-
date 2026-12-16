@@ -15,15 +15,12 @@ export default function BookPage() {
   return (
     <>
       <header className="page-hero">
-        <p className="kicker">Diary</p>
-        <h1>Book an MOT, a service, or a repair.</h1>
+        <p className="kicker">Booking</p>
+        <h1>Book your MOT</h1>
         <p className="lede">
-          MOT slots are every half hour, one bike at a time, last start an hour before close. The
-          test is {formatMoney(BUSINESS.motPrice)}. Servicing and repairs share drop-off times, two
-          bikes each, and are priced at the workshop. Nothing is charged on this page.
-          {process.env.NEXT_PUBLIC_DEMO_MODE === "1"
-            ? " This preview keeps the diary in your browser, with the same rules and the same confirmation screen."
-            : ""}
+          Choose a service, enter the motorcycle details and select a time during opening hours. The
+          MOT test fee is {formatMoney(BUSINESS.motPrice)}, paid at the workshop. Servicing and
+          repairs are priced on inspection. Nothing is charged online.
         </p>
       </header>
       <section className="section book-section">

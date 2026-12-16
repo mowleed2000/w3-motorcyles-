@@ -19,7 +19,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="utility">
-        <p>Acton workshop · Motorcycle MOT £29.65 · No booking fee</p>
+        <p>Motorcycle MOT testing · Acton, W3</p>
         <a href={`tel:${BUSINESS.mobileTel}`}>{BUSINESS.mobileDisplay}</a>
       </div>
       <div className="nav-bar">

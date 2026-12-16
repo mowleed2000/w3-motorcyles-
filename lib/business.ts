@@ -78,7 +78,7 @@ export const PHOTOS = {
     src: "/images/shopfront.webp",
     width: 1440,
     height: 1080,
-    alt: "The W3 Motorcycles shopfront on The Vale: yellow fascia, the DVSA vehicle testing station sign, and bikes in the window.",
+    alt: "W3 Motorcycles shopfront at 12–14 The Vale, Acton",
   },
   earlier: {
     src: "/images/earlier-frontage.webp",

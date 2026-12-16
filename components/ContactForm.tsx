@@ -50,9 +50,7 @@ export function ContactForm() {
   if (done) {
     return (
       <p className="confirm-inline" aria-live="polite">
-        {isDemo
-        ? "Saved in this browser only. The workshop has not received it. If it is urgent, call 07747 987017."
-        : "Saved for the workshop. This form does not send an email. If it is urgent, call 07747 987017."}
+        Thank you. Your message has been received. For an urgent enquiry, please call 07747 987017.
       </p>
     );
   }
@@ -79,7 +77,7 @@ export function ContactForm() {
       </label>
       {error ? <p className="form-error">{error}</p> : null}
       <button className="btn btn-primary" type="submit" disabled={sending}>
-        {sending ? "Saving…" : "Send to the workshop desk"}
+        {sending ? "Sending…" : "Send message"}
       </button>
     </form>
   );

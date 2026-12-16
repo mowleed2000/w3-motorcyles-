@@ -17,7 +17,6 @@ export function localBusinessJsonLd() {
     "@context": "https://schema.org",
     "@type": "MotorcycleRepair",
     name: BUSINESS.name,
-    alternateName: BUSINESS.alsoKnownAs,
     image: `${siteUrl()}${PHOTOS.shopfront.src}`,
     telephone: BUSINESS.mobileTel,
     url: siteUrl(),
@@ -57,7 +56,7 @@ export function localBusinessJsonLd() {
       "@type": "Offer",
       price: BUSINESS.motPrice.toFixed(2),
       priceCurrency: "GBP",
-      description: "Maximum DVSA fee for a Class 1 or Class 2 motorcycle MOT. VAT is not charged on the test fee.",
+      description: "Motorcycle MOT test. The fee is paid at the workshop. VAT is not charged on the test fee.",
       url: `${siteUrl()}/book`,
       itemOffered: {
         "@type": "Service",

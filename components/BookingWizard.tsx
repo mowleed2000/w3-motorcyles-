@@ -34,18 +34,18 @@ const STEPS = ["Service", "Bike", "Time", "Details"];
 const SERVICE_COPY: Record<ServiceKind, { title: string; text: string; price: string }> = {
   mot: {
     title: "MOT",
-    text: "Class 1 or 2, while you wait. About 45 minutes. One bike on the ramp at a time.",
+    text: "Motorcycle MOT test. Please allow about 45 minutes.",
     price: formatMoney(BUSINESS.motPrice),
   },
   service: {
     title: "Service",
-    text: "Drop the bike off. Oil, brakes, chain and whatever it is due. The price comes before the work.",
-    price: "Quoted first",
+    text: "Servicing is priced on inspection, before any work is carried out.",
+    price: "Priced on inspection",
   },
   repair: {
     title: "Repair",
-    text: "Tell us the fault. We look at it and ring you before anything is taken apart for money.",
-    price: "Quoted first",
+    text: "Repairs are priced on inspection, before any work is carried out.",
+    price: "Priced on inspection",
   },
 };
 
@@ -232,8 +232,8 @@ export function BookingWizard() {
   if (booking && step === 5) {
     return (
       <section className="confirm" aria-live="polite">
-        <p className="kicker">Booked</p>
-        <h2>You’re in the diary.</h2>
+        <p className="kicker">Confirmed</p>
+        <h2>Booking confirmed</h2>
         <p className="ref">{booking.ref}</p>
         <p>
           {booking.serviceDetail} for {booking.make} {booking.model}, {booking.reg}, on{" "}
@@ -241,18 +241,15 @@ export function BookingWizard() {
         </p>
         <p>{booking.priceNote}</p>
         <p>
-          {isDemo
-            ? "Demo only. This reference is saved in this browser and has not been sent to the workshop."
-            : "This page does not email you or the workshop."}{" "}
-          Keep the reference. If you need the shop to see it, ring {BUSINESS.mobileDisplay}. Come to{" "}
-          {ADDRESS_ONE_LINE}.
+          Please bring the motorcycle to {ADDRESS_ONE_LINE} at the time booked. To change or cancel
+          this booking, call {BUSINESS.mobileDisplay}.
         </p>
         {!booking.rideable ? (
-          <p>You said the bike cannot be ridden here. The shop will ring before anyone promises to collect it.</p>
+          <p>Please call us to arrange access if the motorcycle cannot be ridden to the workshop.</p>
         ) : null}
         <p>
           <a className="btn btn-primary" href={`tel:${BUSINESS.mobileTel}`}>
-            Call the workshop
+            Call {BUSINESS.mobileDisplay}
           </a>
         </p>
       </section>
@@ -279,7 +276,7 @@ export function BookingWizard() {
 
       {step === 1 ? (
         <fieldset className="panel">
-          <legend>What do you need?</legend>
+          <legend>Select a service</legend>
           <div className="choice-grid">
             {(Object.keys(SERVICE_COPY) as ServiceKind[]).map((key) => (
               <button
@@ -315,7 +312,7 @@ export function BookingWizard() {
 
       {step === 2 ? (
         <fieldset className="panel">
-          <legend>The bike</legend>
+          <legend>Vehicle details</legend>
           <div className="form-grid">
             <label className="field">
               Registration
@@ -330,17 +327,17 @@ export function BookingWizard() {
               <input value={model} onChange={(event) => setModel(event.target.value)} placeholder="CB125F" />
             </label>
           </div>
-          <p className="field-label">Can it be ridden here?</p>
+          <p className="field-label">Can the motorcycle be ridden to the workshop?</p>
           <div className="segment">
             <button type="button" className={rideable === "yes" ? "is-selected" : ""} onClick={() => setRideable("yes")}>
-              Yes, I’ll ride it in
+              Yes
             </button>
             <button type="button" className={rideable === "no" ? "is-selected" : ""} onClick={() => setRideable("no")}>
-              No, it needs collecting
+              No
             </button>
           </div>
           {rideable === "no" ? (
-            <p className="note">Collection is not a promised service. Say where the bike is and the shop will ring you.</p>
+            <p className="note">Please call {BUSINESS.mobileDisplay} so we can advise you before the appointment.</p>
           ) : null}
           <div className="panel-actions">
             <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>
@@ -355,12 +352,12 @@ export function BookingWizard() {
 
       {step === 3 ? (
         <fieldset className="panel">
-          <legend>When can you come?</legend>
+          <legend>Select a date and time</legend>
           <p className="note">
-            Times follow the published hours, in UK time. The last MOT starts an hour before close. You need at
-            least an hour’s notice. A taken slot cannot be booked twice.
+            Times shown are during opening hours. The last MOT of the day starts one hour before closing.
+            Please book at least one hour ahead.
           </p>
-          {loadingSlots ? <p>Loading the diary…</p> : null}
+          {loadingSlots ? <p>Loading available times…</p> : null}
           {slotsError ? <p className="form-error">{slotsError}</p> : null}
           {months.length > 0 ? (
             <div className="month-switch">
@@ -511,7 +508,7 @@ export function BookingWizard() {
             </li>
           ))}
         </ul>
-        <p>Bank holidays are not listed on Google. Ring before you ride over.</p>
+        <p>Please call to confirm opening on bank holidays.</p>
       </aside>
     </div>
   );

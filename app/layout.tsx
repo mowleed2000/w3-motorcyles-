@@ -19,7 +19,7 @@ const display = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#5F6062",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Motorcycle MOT in Acton, W3 | W3 Motorcycles",
     description:
-      "Workshop on The Vale, Acton. Motorcycle MOTs at the DVSA maximum of £29.65, plus servicing and repairs. Book a slot online.",
+      "Motorcycle MOT testing, servicing and repairs at 12–14 The Vale, Acton. MOT £29.65.",
     locale: "en_GB",
     type: "website",
     images: [{ url: PHOTOS.logo.src, width: PHOTOS.logo.width, height: PHOTOS.logo.height, alt: PHOTOS.logo.alt }],
@@ -51,12 +51,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#content">
           Skip to content
         </a>
-        {process.env.NEXT_PUBLIC_DEMO_MODE === "1" ? (
-          <p className="demo-banner">
-            Demo preview. Bookings stay in this browser and are not sent to the workshop. The same
-            repository still has the server diary and the staff desk for a real deployment.
-          </p>
-        ) : null}
         <SiteHeader />
         <main id="content">{children}</main>
         <SiteFooter />

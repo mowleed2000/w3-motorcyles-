@@ -8,14 +8,7 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
           <blockquote>
             <p>{review.text}</p>
           </blockquote>
-          <figcaption>
-            <span>{review.name}</span>
-            <span>{review.dateLabel}</span>
-            <a href={review.sourceUrl}>
-              {review.source}
-              {review.excerpt ? " · excerpt" : ""}
-            </a>
-          </figcaption>
+          <figcaption>{review.name}</figcaption>
         </figure>
       ))}
     </div>
