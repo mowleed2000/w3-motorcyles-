@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Outfit } from "next/font/google";
+import Script from "next/script";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileBar, SiteHeader } from "@/components/SiteHeader";
 import { BUSINESS, PHOTOS } from "@/lib/business";
@@ -48,6 +49,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" className={`${sans.variable} ${display.variable}`}>
       <body>
+        <Script id="js-flag" strategy="beforeInteractive">
+          {`document.documentElement.classList.add("js")`}
+        </Script>
         <a className="skip" href="#content">
           Skip to content
         </a>

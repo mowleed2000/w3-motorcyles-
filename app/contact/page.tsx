@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { HoursTable } from "@/components/HoursTable";
-import { MapPanel } from "@/components/MapPanel";
 import { ADDRESS_ONE_LINE, BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Contact W3 Motorcycles, Acton",
-  description: "Call W3 Motorcycles on 07747 987017. 12–14 The Vale, Acton, London W3 7SB.",
+  description: "Call 07747 987017. 12–14 The Vale, Acton, London W3 7SB.",
   alternates: { canonical: "/contact" },
 };
+
+const mapSrc =
+  "https://maps.google.com/maps?q=12-14%20The%20Vale%2C%20Acton%2C%20London%20W3%207SB&z=16&output=embed";
 
 export default function ContactPage() {
   return (
@@ -16,7 +18,7 @@ export default function ContactPage() {
       <header className="page-hero">
         <p className="kicker">Contact</p>
         <h1>Contact the workshop</h1>
-        <p className="lede">Call {BUSINESS.mobileDisplay}, or send a message using the form.</p>
+        <p className="lede">Call {BUSINESS.mobileDisplay}, or send a message.</p>
       </header>
       <section className="section contact-layout">
         <div>
@@ -26,14 +28,11 @@ export default function ContactPage() {
           </p>
           <p>
             <a href={BUSINESS.directionsUrl}>Directions</a>
-            {" · "}
-            <a href={BUSINESS.googleUrl}>Google</a>
           </p>
           <HoursTable />
-          <p className="note">{BUSINESS.stationNote}</p>
           <ContactForm />
         </div>
-        <MapPanel />
+        <iframe className="map" title="Map of W3 Motorcycles, 12–14 The Vale, Acton" src={mapSrc} loading="lazy" />
       </section>
     </>
   );

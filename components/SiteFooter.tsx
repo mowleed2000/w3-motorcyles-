@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Newsletter } from "@/components/Newsletter";
 import { ADDRESS_ONE_LINE, BUSINESS, PHOTOS } from "@/lib/business";
 
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
@@ -27,12 +28,16 @@ export function SiteFooter() {
           <Link href="/about">About</Link>
           <Link href="/reviews">Reviews</Link>
           <Link href="/contact">Contact</Link>
+          <Link href="/blog">Advice</Link>
         </div>
-        <div className="footer-links">
+        <div>
           <p className="footer-label">Find us</p>
-          <a href={BUSINESS.directionsUrl}>Directions</a>
-          <a href={BUSINESS.googleUrl}>Google</a>
-          <a href={BUSINESS.facebookUrl}>Facebook</a>
+          <p className="footer-links">
+            <a href={BUSINESS.directionsUrl}>Directions</a>
+            <a href={BUSINESS.googleUrl}>Google</a>
+            <a href={BUSINESS.facebookUrl}>Facebook</a>
+          </p>
+          <Newsletter compact />
         </div>
       </div>
     </footer>

@@ -8,7 +8,7 @@ const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${pat
 
 const LINKS = [
   { href: "/services", label: "Services" },
-  { href: "/book", label: "Book an MOT" },
+  { href: "/blog", label: "Advice" },
   { href: "/about", label: "About" },
   { href: "/reviews", label: "Reviews" },
   { href: "/contact", label: "Contact" },

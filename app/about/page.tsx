@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { HoursTable } from "@/components/HoursTable";
-import { ADDRESS_ONE_LINE, BUSINESS, PHOTOS } from "@/lib/business";
+import { BUSINESS, PHOTOS } from "@/lib/business";
+
+const src = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
 
 export const metadata: Metadata = {
   title: "About W3 Motorcycles, Acton",
-  description:
-    "W3 Motorcycles is a motorcycle workshop at 12–14 The Vale, Acton, London W3 7SB. MOT testing, servicing and repairs.",
+  description: "W3 Motorcycles, 12–14 The Vale, Acton. MOT testing, servicing and repairs.",
   alternates: { canonical: "/about" },
 };
 
@@ -14,31 +15,24 @@ export default function AboutPage() {
     <>
       <header className="page-hero">
         <p className="kicker">About</p>
-        <h1>Motorcycle workshop in Acton</h1>
-        <p className="lede">
-          W3 Motorcycles is based at {ADDRESS_ONE_LINE}. We carry out motorcycle MOT tests, servicing
-          and repairs.
-        </p>
+        <h1>The workshop on The Vale</h1>
+        <p className="lede">MOT testing, servicing and repairs in Acton, W3.</p>
       </header>
       <section className="section split">
         <div className="prose">
           <p>
-            Riders use the workshop for routine MOTs, servicing and day-to-day repairs. Servicing and
-            repair work is quoted before it begins. The MOT test fee is £29.65 and is paid at the
-            workshop.
+            W3 Motorcycles is at 12–14 The Vale, Uxbridge Road, Acton, London W3 7SB. Call{" "}
+            {BUSINESS.mobileDisplay}.
           </p>
-          <p>
-            The workshop is on The Vale, at the Uxbridge Road end of Acton. {BUSINESS.stationNote}{" "}
-            Telephone {BUSINESS.mobileDisplay}.
-          </p>
+          <p>{BUSINESS.stationNote}</p>
           <h2>Opening hours</h2>
           <HoursTable />
-          <p className="note">Please call to confirm opening on bank holidays.</p>
+          <p className="note">Please call to confirm bank holidays.</p>
         </div>
         <figure className="side-photo">
           <img
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${PHOTOS.shopfront.src}`}
-            alt="W3 Motorcycles shopfront at 12–14 The Vale, Acton"
+            src={src(PHOTOS.shopfront.src)}
+            alt="W3 Motorcycles shopfront"
             width={PHOTOS.shopfront.width}
             height={PHOTOS.shopfront.height}
           />

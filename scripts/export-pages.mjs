@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const api = "app/api";
@@ -27,7 +27,7 @@ try {
 }
 
 if (code === 0) {
-  // Pages publishes the root of main. Copy the export there, next to the source.
+  rmSync("_next", { recursive: true, force: true });
   for (const name of readdirSync("out")) {
     cpSync(join("out", name), join(".", name), { recursive: true, force: true });
   }
