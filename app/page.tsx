@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CountUp } from "@/components/CountUp";
+import { HeroFrame } from "@/components/HeroFrame";
 import { Icon } from "@/components/Icons";
 import { Newsletter } from "@/components/Newsletter";
 import { Reveal } from "@/components/Reveal";
@@ -19,23 +20,31 @@ const STEPS = [
 export default function HomePage() {
   return (
     <>
-      <section className="bleed">
-        <img
-          className="bleed-img"
+      <section className="hero-shop">
+        <HeroFrame
           src={src(PHOTOS.shopfront.src)}
           alt="W3 Motorcycles shopfront at 12–14 The Vale, Acton"
           width={PHOTOS.shopfront.width}
           height={PHOTOS.shopfront.height}
         />
-        <div className="bleed-copy">
+        <div className="hero-shop-copy">
           <p className="kicker">Acton, W3</p>
           <h1>Motorcycle MOT testing</h1>
+          <span className="hairline" aria-hidden="true" />
           <p>12–14 The Vale. Test fee £29.65.</p>
           <Link className="btn btn-primary" href="/book">
             Book your MOT
           </Link>
         </div>
       </section>
+
+      <div className="marquee" aria-label="Workshop services">
+        <div className="marquee-track">
+          {[...SERVICE_CARDS, ...SERVICE_CARDS].map((item, index) => (
+            <span key={`${item.title}-${index}`}>{item.title}</span>
+          ))}
+        </div>
+      </div>
 
       <section className="trust" aria-label="Workshop facts">
         <p>MOT £29.65</p>

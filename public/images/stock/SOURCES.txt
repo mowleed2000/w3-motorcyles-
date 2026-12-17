@@ -1,11 +1,11 @@
-Royalty-free photographs from Pexels, committed in this folder. Not hotlinked.
+Royalty-free photographs from Pexels. No faces. Not hotlinked.
 
-mot.jpg — Andrea Piacquadio, https://www.pexels.com/photo/bearded-man-repairing-motorcycle-in-workshop-3855217/
-service.jpg — Mick Haupt, https://www.pexels.com/photo/close-up-shot-of-a-person-fixing-the-engine-of-a-motorcycle-11890960/
-tyre.jpg — cottonbro studio, https://www.pexels.com/photo/person-holding-black-motorbike-tire-5803350/
-brakes.jpg — Marius Gabriel, https://www.pexels.com/photo/close-up-of-motorcycle-brake-disc-and-caliper-38079391/
-diagnostics.jpg — Andrea Piacquadio, https://www.pexels.com/photo/man-in-black-jacket-standing-near-black-motorcycle-3817756/
-repair.jpg — Mick Haupt, https://www.pexels.com/photo/a-man-fixing-a-motorcycle-11890959/
-chain.jpg — Magda Ehlers, https://www.pexels.com/photo/close-up-of-motorcycle-chain-and-wheel-5111315/
+mot.jpg — Magda Ehlers, engine close-up, https://www.pexels.com/photo/close-up-shot-of-a-motorcycle-engine-5111316/
+service.jpg — Mick Haupt, hands on a carburettor, https://www.pexels.com/photo/close-up-shot-of-a-person-fixing-the-engine-of-a-motorcycle-11890960/
+tyre.jpg — Kevin Bidwell, rear wheel and tyre, https://www.pexels.com/photo/close-up-of-the-rear-wheel-of-a-motorcycle-5450165/
+brakes.jpg — Marius Gabriel, brake disc and caliper, https://www.pexels.com/photo/close-up-of-motorcycle-brake-disc-and-caliper-38079391/
+diagnostics.jpg — Luciano Rossitti Quevedo, speedometer, https://www.pexels.com/photo/a-close-up-shot-of-a-speedometer-gauge-6674490/
+repair.jpg — Wallace Chuck, engine close-up, https://www.pexels.com/photo/close-up-photo-of-a-harley-davidson-motorcycle-engine-18867120/
+chain.jpg — Magda Ehlers, chain and sprocket, https://www.pexels.com/photo/close-up-of-motorcycle-chain-and-wheel-5111315/
 
-The shopfront (public/images/shopfront.webp) and logo (public/images/logo.png) are the workshop's own photographs.
+Shopfront and logo are the workshop's own photographs.

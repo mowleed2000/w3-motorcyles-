@@ -19,7 +19,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
     price: "£29.65",
     href: "/book?service=mot",
     image: base("mot.jpg"),
-    alt: "A mechanic inspecting a motorcycle in a workshop",
+    alt: "Close-up of a motorcycle engine",
     icon: "mot",
   },
   {
@@ -37,7 +37,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
     price: "Quote first",
     href: "/book?service=repair",
     image: base("tyre.jpg"),
-    alt: "Hands checking a motorcycle tyre",
+    alt: "Motorcycle rear wheel and tyre",
     icon: "tyre",
   },
   {
@@ -55,7 +55,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
     price: "Quote first",
     href: "/book?service=repair",
     image: base("diagnostics.jpg"),
-    alt: "A mechanic working on a motorcycle in a workshop",
+    alt: "Motorcycle speedometer",
     icon: "diag",
   },
   {
@@ -64,7 +64,7 @@ export const SERVICE_CARDS: ServiceCard[] = [
     price: "Quote first",
     href: "/book?service=repair",
     image: base("repair.jpg"),
-    alt: "A mechanic repairing a motorcycle engine",
+    alt: "Close-up of a motorcycle engine",
     icon: "repair",
   },
   {
@@ -80,11 +80,11 @@ export const SERVICE_CARDS: ServiceCard[] = [
 
 export const GALLERY = [
   { src: "/images/shopfront.webp", alt: "W3 Motorcycles shopfront on The Vale" },
-  { src: base("repair.jpg"), alt: "Engine work on a motorcycle" },
+  { src: base("repair.jpg"), alt: "Close-up of a motorcycle engine" },
   { src: base("brakes.jpg"), alt: "Motorcycle brake disc" },
   { src: base("chain.jpg"), alt: "Motorcycle chain and sprocket" },
-  { src: base("service.jpg"), alt: "Servicing a motorcycle engine" },
-  { src: base("mot.jpg"), alt: "Workshop inspection" },
+  { src: base("service.jpg"), alt: "Hands working on a motorcycle carburettor" },
+  { src: base("diagnostics.jpg"), alt: "Motorcycle speedometer" },
 ];
 
 export type Post = {
@@ -102,7 +102,7 @@ export const POSTS: Post[] = [
     title: "What happens at a motorcycle MOT",
     summary: "The checks a tester makes, and what the fee covers.",
     image: base("mot.jpg"),
-    alt: "A mechanic inspecting a motorcycle",
+    alt: "Close-up of a motorcycle engine",
     paragraphs: [
       "A motorcycle MOT is a safety inspection, not a service. In the UK the first test is due three years after registration, then every year.",
       "The tester checks lights, horn, brakes, tyres, steering, suspension, the chain, the frame, the exhaust and the number plate against the official manual.",
@@ -128,7 +128,7 @@ export const POSTS: Post[] = [
     title: "Winter motorcycle care checklist",
     summary: "A short list before the cold and the wet set in.",
     image: base("diagnostics.jpg"),
-    alt: "A motorcycle in a workshop",
+    alt: "Motorcycle speedometer",
     paragraphs: [
       "Check tyre tread and pressures. Cold roads and standing water need the tread you still have, not the tread you remember.",
       "Clean and lubricate the chain. Winter grit wears a dry chain quickly.",
@@ -167,7 +167,7 @@ export const POSTS: Post[] = [
     title: "Preparing your bike for the MOT",
     summary: "Six checks that avoid a wasted trip.",
     image: base("repair.jpg"),
-    alt: "A mechanic working on a motorcycle engine",
+    alt: "Close-up of a motorcycle engine",
     paragraphs: [
       "Lights, indicators, brake light and horn. A blown bulb is a common fail and a five-minute fix at home.",
       "Tyres: tread, cracks and the right pressures. The tester will not ignore a tyre that is down to the markers.",

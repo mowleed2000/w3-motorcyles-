@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BUSINESS, PHOTOS } from "@/lib/business";
 
@@ -16,6 +17,17 @@ const LINKS = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    return () => document.body.classList.remove("menu-open");
+  }, [open]);
+
   return (
     <header className="site-header">
       <div className="utility">
@@ -45,17 +57,23 @@ export function SiteHeader() {
             <span className="btn-long">Book a slot</span>
             <span className="btn-short">Book</span>
           </Link>
-          <details className="nav-more">
-            <summary>Menu</summary>
-            <nav aria-label="Mobile">
-              {LINKS.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </details>
+          <button type="button" className="menu-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
+            Menu
+          </button>
         </div>
+      </div>
+      <div id="site-menu" className={open ? "drawer is-open" : "drawer"} aria-hidden={!open}>
+        <button type="button" className="menu-btn menu-close" onClick={() => setOpen(false)}>
+          Close
+        </button>
+        <nav aria-label="Mobile">
+          {LINKS.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/book">Book your MOT</Link>
+        </nav>
       </div>
     </header>
   );
