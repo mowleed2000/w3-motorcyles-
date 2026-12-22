@@ -60,20 +60,20 @@ export function ContactForm() {
       <div className="form-grid">
         <label className="field">
           Name
-          <input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" required />
+          <input id="contact-name" name="name" type="text" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" required />
         </label>
         <label className="field">
           Phone
-          <input value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" required />
+          <input id="contact-phone" name="phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" required />
         </label>
         <label className="field">
           Email
-          <input value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required />
+          <input id="contact-email" name="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required />
         </label>
       </div>
       <label className="field">
         Message
-        <textarea value={message} onChange={(event) => setMessage(event.target.value)} rows={5} required />
+        <textarea id="contact-message" name="message" value={message} onChange={(event) => setMessage(event.target.value)} rows={5} required />
       </label>
       {error ? <p className="form-error">{error}</p> : null}
       <button className="btn btn-primary" type="submit" disabled={sending}>

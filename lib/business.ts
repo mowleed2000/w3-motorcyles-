@@ -5,7 +5,6 @@
 
 export const BUSINESS = {
   name: "W3 Motorcycles",
-  alsoKnownAs: "West London Bikes & Scooters",
   category: "Motorcycle workshop",
   street: "12–14 The Vale",
   streetLine: "12–14 The Vale, Uxbridge Road",
@@ -17,14 +16,10 @@ export const BUSINESS = {
   lng: -0.245965,
   mobileDisplay: "07747 987017",
   mobileTel: "+447747987017",
-  landlineDisplay: "020 8743 9698",
-  landlineTel: "+442087439698",
   rating: 4.6,
   reviewCount: 318,
   motPrice: 29.65,
   sidecarMotPrice: 37.8,
-  vts: "S001762",
-  vtsRegister: "February 2026",
   googleUrl:
     "https://www.google.com/maps/search/?api=1&query=W3+Motorcycles+12-14+The+Vale+Acton+London+W3+7SB",
   directionsUrl:
@@ -70,14 +65,14 @@ export function formatHoursRange(open: string | null, close: string | null) {
 export const PHOTOS = {
   logo: {
     src: "/images/logo.png",
-    width: 1080,
-    height: 1080,
+    width: 192,
+    height: 192,
     alt: "W3 Motorcycles logo: a yellow circle with a grey W, a lime-green 3, and MOTORCYCLES underneath.",
   },
   shopfront: {
     src: "/images/shopfront.webp",
-    width: 1440,
-    height: 1080,
+    width: 1200,
+    height: 900,
     alt: "W3 Motorcycles shopfront at 12–14 The Vale, Acton",
   },
   earlier: {

@@ -115,7 +115,7 @@ export function AdminDesk() {
     return (
       <form className="panel desk-login" onSubmit={login}>
         <h2>Workshop desk</h2>
-        <p>Bookings and messages saved by this site. The password is in the project README.</p>
+        <p>Sign in to view bookings and messages.</p>
         <label className="field">
           Password
           <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" />

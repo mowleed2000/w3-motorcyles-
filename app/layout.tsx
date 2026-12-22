@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import Script from "next/script";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileBar, SiteHeader } from "@/components/SiteHeader";
-import { BUSINESS, PHOTOS } from "@/lib/business";
-import { localBusinessJsonLd, siteOrigin } from "@/lib/schema";
+import { BUSINESS } from "@/lib/business";
+import { localBusinessJsonLd, publicBasePath, siteOrigin } from "@/lib/schema";
+import { pageMeta } from "@/lib/seo";
 import "./globals.css";
 
 const sans = Outfit({
@@ -19,11 +21,21 @@ const display = Fraunces({
   display: "swap",
 });
 
+const base = publicBasePath();
+
 export const viewport: Viewport = {
   themeColor: "#ffffff",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
+
+const home = pageMeta({
+  title: "Motorcycle MOT in Acton, W3 | W3 Motorcycles",
+  description:
+    "Book a Class 1 or 2 motorcycle MOT, service or repair at W3 Motorcycles, 12–14 The Vale, Acton, London W3 7SB. MOT £29.65. 4.6 from 318 Google reviews.",
+  path: "/",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
@@ -31,23 +43,24 @@ export const metadata: Metadata = {
     default: "Motorcycle MOT in Acton, W3 | W3 Motorcycles",
     template: "%s",
   },
-  description:
-    "Book a Class 1 or 2 motorcycle MOT, service or repair at W3 Motorcycles, 12–14 The Vale, Acton, London W3 7SB. MOT £29.65. 4.6 from 318 Google reviews.",
+  description: home.description ?? undefined,
   applicationName: BUSINESS.name,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Motorcycle MOT in Acton, W3 | W3 Motorcycles",
-    description:
-      "Motorcycle MOT testing, servicing and repairs at 12–14 The Vale, Acton. MOT £29.65.",
-    locale: "en_GB",
-    type: "website",
-    images: [{ url: PHOTOS.logo.src, width: PHOTOS.logo.width, height: PHOTOS.logo.height, alt: PHOTOS.logo.alt }],
+  alternates: home.alternates,
+  openGraph: home.openGraph,
+  twitter: home.twitter,
+  manifest: `${base}/manifest.webmanifest`,
+  icons: {
+    icon: [{ url: `${base}/favicon.ico` }],
+    apple: [{ url: `${base}/apple-touch-icon.png`, sizes: "180x180" }],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={`${sans.variable} ${display.variable}`}>
+      <head>
+        <meta name="color-scheme" content="light" />
+      </head>
       <body>
         <Script id="js-flag" strategy="beforeInteractive">
           {`document.documentElement.classList.add("js")`}
@@ -59,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="content">{children}</main>
         <SiteFooter />
         <MobileBar />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()) }} />
+        <JsonLd data={localBusinessJsonLd()} />
       </body>
     </html>
   );

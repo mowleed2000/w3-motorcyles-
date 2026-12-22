@@ -1,15 +1,24 @@
 import type { MetadataRoute } from "next";
 import { POSTS } from "@/lib/content";
-import { siteUrl } from "@/lib/schema";
+import { pageUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteUrl();
-  const paths = ["", "/services", "/book", "/about", "/reviews", "/contact", "/blog", ...POSTS.map((post) => `/blog/${post.slug}`)];
+  const paths = [
+    "/",
+    "/services/",
+    "/book/",
+    "/about/",
+    "/reviews/",
+    "/contact/",
+    "/blog/",
+    "/privacy/",
+    ...POSTS.map((post) => `/blog/${post.slug}/`),
+  ];
   return paths.map((path) => ({
-    url: path ? `${base}${path}` : base,
+    url: pageUrl(path),
     changeFrequency: "weekly" as const,
-    priority: path ? 0.7 : 1,
+    priority: path === "/" ? 1 : 0.7,
   }));
 }

@@ -1,0 +1,12 @@
+{
+  "name": "W3 Motorcycles",
+  "short_name": "W3 Motorcycles",
+  "start_url": "/w3-motorcyles-/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#f2c230",
+  "icons": [
+    { "src": "/w3-motorcyles-/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/w3-motorcyles-/images/logo.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

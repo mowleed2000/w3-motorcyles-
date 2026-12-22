@@ -19,7 +19,7 @@ export function localBusinessJsonLd() {
     name: BUSINESS.name,
     image: `${siteUrl()}${PHOTOS.shopfront.src}`,
     telephone: BUSINESS.mobileTel,
-    url: siteUrl(),
+    url: `${siteUrl()}/`,
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS.streetLine,
@@ -52,19 +52,34 @@ export function localBusinessJsonLd() {
       opens: row.open,
       closes: row.close,
     })),
-    makesOffer: {
-      "@type": "Offer",
-      price: BUSINESS.motPrice.toFixed(2),
-      priceCurrency: "GBP",
-      description: "Motorcycle MOT test. The fee is paid at the workshop. VAT is not charged on the test fee.",
-      url: `${siteUrl()}/book`,
-      itemOffered: {
-        "@type": "Service",
-        name: "Motorcycle MOT",
-        serviceType: "MOT test",
-        areaServed: "West London",
+    makesOffer: [
+      {
+        "@type": "Offer",
+        price: BUSINESS.motPrice.toFixed(2),
+        priceCurrency: "GBP",
+        description: "Motorcycle MOT test. The fee is paid at the workshop. VAT is not charged on the test fee.",
+        url: `${siteUrl()}/book/`,
+        itemOffered: {
+          "@type": "Service",
+          name: "Motorcycle MOT",
+          serviceType: "MOT test",
+          areaServed: "West London",
+        },
       },
-    },
+      {
+        "@type": "Offer",
+        price: BUSINESS.sidecarMotPrice.toFixed(2),
+        priceCurrency: "GBP",
+        description: "Motorcycle MOT with a sidecar. The fee is paid at the workshop.",
+        url: `${siteUrl()}/book/`,
+        itemOffered: {
+          "@type": "Service",
+          name: "Motorcycle MOT with sidecar",
+          serviceType: "MOT test",
+          areaServed: "West London",
+        },
+      },
+    ],
     description: `Motorcycle MOT, servicing and repairs at ${ADDRESS_ONE_LINE}.`,
   };
 }

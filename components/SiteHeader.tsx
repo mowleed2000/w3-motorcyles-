@@ -36,7 +36,7 @@ export function SiteHeader() {
       </div>
       <div className="nav-bar">
         <Link href="/" className="brand">
-          <img className="logo" src={asset(PHOTOS.logo.src)} alt="W3 Motorcycles" width={52} height={52} />
+          <img className="logo" src={asset(PHOTOS.logo.src)} alt="W3 Motorcycles" width={52} height={52} decoding="async" />
           <span className="wordmark">
             <span>W3</span>
             Motorcycles

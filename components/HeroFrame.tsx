@@ -26,7 +26,7 @@ export function HeroFrame({ src, alt, width, height }: { src: string; alt: strin
 
   return (
     <div className="hero-frame">
-      <img ref={ref} src={src} alt={alt} width={width} height={height} />
+      <img ref={ref} src={src} alt={alt} width={width} height={height} fetchPriority="high" decoding="async" />
     </div>
   );
 }
