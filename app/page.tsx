@@ -2,12 +2,11 @@ import Link from "next/link";
 import { CountUp } from "@/components/CountUp";
 import { HeroFrame } from "@/components/HeroFrame";
 import { Icon } from "@/components/Icons";
-import { Newsletter } from "@/components/Newsletter";
 import { Reveal } from "@/components/Reveal";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { BUSINESS, PHOTOS } from "@/lib/business";
-import { GALLERY, SERVICE_CARDS } from "@/lib/content";
+import { GALLERY, POSTS, SERVICE_CARDS } from "@/lib/content";
 
 const src = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
 
@@ -32,9 +31,14 @@ export default function HomePage() {
           <h1>Motorcycle MOT testing</h1>
           <span className="hairline" aria-hidden="true" />
           <p>12–14 The Vale. Test fee £29.65.</p>
-          <Link className="btn btn-primary" href="/book">
-            Book your MOT
-          </Link>
+          <div className="hero-actions">
+            <Link className="btn btn-primary" href="/book">
+              Book your MOT
+            </Link>
+            <a className="btn btn-ghost" href={`tel:${BUSINESS.mobileTel}`}>
+              Call {BUSINESS.mobileDisplay}
+            </a>
+          </div>
         </div>
       </section>
 
@@ -116,10 +120,29 @@ export default function HomePage() {
       <div className="gallery-wrap">
         <div className="gallery">
           {GALLERY.map((shot) => (
-            <img key={shot.src} src={src(shot.src)} alt={shot.alt} width={800} height={520} />
+            <img key={shot.src} src={src(shot.src)} alt={shot.alt} width={800} height={600} />
           ))}
         </div>
       </div>
+
+      <section className="section coffee">
+        <Reveal>
+          <div className="coffee-layout">
+            <img
+              src={src("/images/shop/coffee-bar.webp")}
+              alt="The coffee bar inside the shop"
+              width={1600}
+              height={1200}
+            />
+            <div>
+              <p className="kicker">While you wait</p>
+              <h2>Grab a coffee while you wait</h2>
+              <span className="hairline" aria-hidden="true" />
+              <p>There is a coffee bar in the shop. Riders can pause there while an MOT or service is completed.</p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
 
       <ReviewCarousel />
 
@@ -144,8 +167,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section band">
-        <Newsletter />
+      <section className="section">
+        <div className="section-head">
+          <p className="kicker">Advice</p>
+          <h2>Workshop notes</h2>
+          <p className="lede">Short guides on MOTs, servicing and looking after a motorcycle.</p>
+        </div>
+        <div className="cards">
+          {POSTS.slice(0, 3).map((post) => (
+            <article key={post.slug} className="card">
+              <Link href={`/blog/${post.slug}`}>
+                <img src={src(post.image)} alt={post.alt} width={800} height={600} />
+              </Link>
+              <div className="card-body">
+                <h3>
+                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                </h3>
+                <p>{post.summary}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="section-more">
+          <Link className="btn btn-ghost" href="/blog">
+            All advice
+          </Link>
+        </p>
       </section>
     </>
   );

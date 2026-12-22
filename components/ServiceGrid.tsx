@@ -4,12 +4,18 @@ import type { ServiceCard } from "@/lib/content";
 
 const src = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
 
-export function ServiceGrid({ items }: { items: ServiceCard[] }) {
+export function ServiceGrid({ items, balanced = false }: { items: ServiceCard[]; balanced?: boolean }) {
   return (
-    <div className="cards">
+    <div className={balanced ? "cards cards-balanced" : "cards"}>
       {items.map((item) => (
         <article key={item.title} className="card">
-          <img src={src(item.image)} alt={item.alt} width={800} height={533} />
+          <img
+            className={item.portrait ? "is-portrait" : undefined}
+            src={src(item.image)}
+            alt={item.alt}
+            width={item.portrait ? 900 : 800}
+            height={item.portrait ? 1200 : 533}
+          />
           <div className="card-body">
             <Icon name={item.icon} />
             <h3>{item.title}</h3>

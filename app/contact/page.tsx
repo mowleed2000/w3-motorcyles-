@@ -3,6 +3,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { HoursTable } from "@/components/HoursTable";
 import { ADDRESS_ONE_LINE, BUSINESS } from "@/lib/business";
 
+const src = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
+
 export const metadata: Metadata = {
   title: "Contact W3 Motorcycles, Acton",
   description: "Call 07747 987017. 12–14 The Vale, Acton, London W3 7SB.",
@@ -32,7 +34,19 @@ export default function ContactPage() {
           <HoursTable />
           <ContactForm />
         </div>
-        <iframe className="map" title="Map of W3 Motorcycles, 12–14 The Vale, Acton" src={mapSrc} loading="lazy" />
+        <div className="contact-side">
+          <img
+            className="contact-photo"
+            src={src("/images/shop/service-window.webp")}
+            alt="A motorcycle outside the shop window"
+            width={1600}
+            height={1200}
+          />
+          <p>Service and parking are at the rear.</p>
+          <div className="map-frame">
+            <iframe title="Map of W3 Motorcycles, 12–14 The Vale, Acton" src={mapSrc} loading="lazy" />
+          </div>
+        </div>
       </section>
     </>
   );
